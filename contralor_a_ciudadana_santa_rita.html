@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contraloría Ciudadana Santa Rita | Recaudaciones Récord 2025 vs. 2026</title>
+    <meta name="description" content="Análisis comparativo de la ejecución de ingresos municipales entre el 3er cuatrimestre de 2025 y 2026 en Santa Rita, Alto Paraná, y el estado de los G. 1.734 millones en pagos pendientes.">
+
+    <!-- Metadatos Open Graph para vista previa profesional en WhatsApp y Facebook -->
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Recaudaciones Récord en Santa Rita: ¿Dónde estaba ese dinero antes?">
+    <meta property="og:description" content="Comparativa oficial de ingresos municipales (2025 vs. 2026) y análisis de fondo sobre los G. 1.734 millones en pagos pendientes al 31 de octubre.">
+    <meta property="og:image" content="img/portada-deuda.jpg">
+    <meta property="og:url" content="https://sites.google.com/view/contraloraciudadanasantarita/full-page-embed">
+    <meta property="og:locale" content="es_PY">
+
+    <!-- Google Fonts: Playfair Display (titulares) + Inter (cuerpo y datos) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;1,600&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Tailwind CSS vía CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#070C17',
+                            900: '#0F172A',
+                            800: '#1E293B',
+                            700: '#334155',
+                        },
+                        alertred: '#DC2626',
+                        gold: '#EAB308',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Chart.js para gráfico interactivo -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+    <style>
+        /* Ajustes sutiles de lectura y scrollbar */
+        body {
+            background-color: #F8FAFC;
+            color: #1E293B;
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .editorial-prose p {
+            margin-bottom: 1.25rem;
+            line-height: 1.8;
+            font-size: 1.05rem;
+            color: #334155;
+        }
+        .paper-sheet {
+            background-image: linear-gradient(to bottom, #ffffff 0%, #f8fafc 100%);
+            box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.08);
+        }
+        /* Animación suave del toast */
+        #toast {
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        #toast.show {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- 1. NAVBAR FIJA SUPERIOR -->
+    <header class="fixed top-0 left-0 right-0 z-40 bg-navy-900/95 backdrop-blur-md border-b border-white/10 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- Logo / Nombre -->
+                <a href="#inicio" class="flex items-center gap-3 group">
+                    <div class="w-9 h-9 md:w-10 md:h-10 rounded-lg bg-alertred flex items-center justify-center text-white shadow-md group-hover:bg-red-700 transition">
+                        <i class="fa-solid fa-scale-balanced text-base md:text-lg"></i>
+                    </div>
+                    <div class="leading-tight">
+                        <span class="block font-serif font-bold text-white text-sm sm:text-base md:text-lg tracking-tight">Contraloría Ciudadana</span>
+                        <span class="block text-[10px] sm:text-xs font-semibold uppercase tracking-widest text-gold">Santa Rita • Alto Paraná</span>
+                    </div>
+                </a>
+
+                <!-- Enlaces Desktop -->
+                <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+                    <a href="#inicio" class="hover:text-white transition">Inicio</a>
+                    <a href="#comparativa" class="hover:text-white transition">Comparativa</a>
+                    <a href="#informe" class="hover:text-white transition">Análisis</a>
+                    <a href="#documentos" class="hover:text-white transition">Documentos</a>
+                    <a href="#al-pueblo" class="text-gold hover:text-yellow-300 font-semibold transition">Al Pueblo</a>
+                </nav>
+
+                <!-- Botón WhatsApp + Menú Móvil -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button onclick="compartirWhatsApp()" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold px-3 py-2 sm:px-4 sm:py-2.5 rounded-lg shadow-md transition active:scale-95">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span class="hidden sm:inline">Compartir en WhatsApp</span>
+                        <span class="sm:hidden">Compartir</span>
+                    </button>
+                    <button id="mobileMenuBtn" aria-label="Abrir menú" class="md:hidden text-slate-200 hover:text-white p-2 rounded-lg hover:bg-white/10 transition">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú Móvil Desplegable -->
+        <div id="mobileMenu" class="hidden md:hidden bg-navy-950 border-t border-white/10">
+            <nav class="px-4 py-3 flex flex-col gap-1 text-sm font-medium text-slate-200">
+                <a href="#inicio" class="mobile-link py-2.5 px-3 rounded-lg hover:bg-white/10">Inicio</a>
+                <a href="#comparativa" class="mobile-link py-2.5 px-3 rounded-lg hover:bg-white/10">Comparativa de Cifras</a>
+                <a href="#informe" class="mobile-link py-2.5 px-3 rounded-lg hover:bg-white/10">Análisis de Fondo</a>
+                <a href="#documentos" class="mobile-link py-2.5 px-3 rounded-lg hover:bg-white/10">Planillas Oficiales</a>
+                <a href="#al-pueblo" class="mobile-link py-2.5 px-3 rounded-lg text-gold font-semibold hover:bg-white/10">Mensaje al Pueblo</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Espaciador para la navbar fija -->
+    <div class="h-16 md:h-20"></div>
+
+    <!-- 2. SECCIÓN HERO / INFORME PRINCIPAL -->
+    <section id="inicio" class="bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-16">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                <!-- Columna de Titular -->
+                <div class="lg:col-span-7">
+                    <div class="inline-flex items-center gap-2 bg-red-50 border border-red-200 text-alertred text-xs font-extrabold uppercase tracking-wider px-3 py-1.5 rounded-full mb-5">
+                        <span class="w-2 h-2 rounded-full bg-alertred animate-pulse"></span>
+                        INFORME ESPECIAL • DICIEMBRE 2026
+                    </div>
+
+                    <h1 class="font-serif font-extrabold text-3xl sm:text-4xl lg:text-5xl text-navy-900 leading-[1.15] tracking-tight mb-5">
+                        Recaudaciones Récord en Santa Rita: <span class="text-alertred">¿Dónde estaba ese dinero antes?</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-600 leading-relaxed mb-8">
+                        Entre 2025 y 2026 se dio un salto inusual en los ingresos municipales mientras la ciudad acumulaba <strong class="text-navy-900">G. 1.734 millones en pagos pendientes</strong> al 31 de octubre. Cuando los números no cierran, el que paga las consecuencias es el vecino común.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-3 sm:gap-4">
+                        <a href="#informe" class="inline-flex items-center justify-center gap-2 bg-navy-900 hover:bg-navy-800 text-white font-semibold px-6 py-3.5 rounded-xl shadow-lg shadow-navy-900/20 transition active:scale-95">
+                            <i class="fa-solid fa-book-open"></i>
+                            Leer análisis de fondo
+                        </a>
+                        <a href="#documentos" class="inline-flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200 text-navy-900 font-semibold px-6 py-3.5 rounded-xl border border-slate-300 transition active:scale-95">
+                            <i class="fa-solid fa-file-invoice-dollar"></i>
+                            Ver planillas oficiales
+                        </a>
+                    </div>
+
+                    <div class="mt-7 pt-6 border-t border-slate-200 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm text-slate-500">
+                        <span class="flex items-center gap-2"><i class="fa-solid fa-location-dot text-alertred"></i> Santa Rita, Alto Paraná</span>
+                        <span class="flex items-center gap-2"><i class="fa-solid fa-calendar-days text-navy-700"></i> Fuente: Ejecución Presupuestaria 2025–2026</span>
+                    </div>
+                <!-- Columna de Portada Visual (usa img/portada-deuda.jpg con fallback visual elegante) -->
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-2xl overflow-hidden bg-navy-900 border-t-4 border-alertred shadow-2xl">
+                        <img src="img/portada-deuda.jpg" alt="G. 1.734 millones en pagos pendientes en la Municipalidad de Santa Rita" class="w-full h-full object-cover min-h-[300px] sm:min-h-[340px]" onerror="this.style.display='none'; document.getElementById('heroFallback').classList.remove('hidden');">
+                        
+                        <div id="heroFallback" class="hidden relative p-6 sm:p-8 flex flex-col justify-between min-h-[300px] sm:min-h-[340px]">
+                            <!-- Patrón de fondo editorial -->
+                            <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#EAB308 1px, transparent 1px); background-size: 18px 18px;"></div>
+                            
+                            <div class="relative flex items-center justify-between gap-3">
+                                <span class="bg-alertred text-white text-[11px] font-bold uppercase tracking-widest px-3 py-1 rounded">
+                                    Alerta Fiscal
+                                </span>
+                                <span class="text-slate-400 text-xs font-medium uppercase tracking-wider">
+                                    Municipalidad de Santa Rita
+                                </span>
+                            </div>
+
+                            <!-- Bloque Central de Cifra -->
+                            <div class="relative my-6">
+                                <p class="text-slate-300 text-xs sm:text-sm font-semibold uppercase tracking-widest mb-2">
+                                    Pasivo / Deuda Acumulada
+                                </p>
+                                <div class="font-serif font-extrabold text-gold text-4xl sm:text-5xl leading-none tracking-tight mb-2">
+                                    G. 1.734<br>MILLONES
+                                </div>
+                                <div class="text-white font-bold text-lg sm:text-xl uppercase tracking-wide">
+                                    EN PAGOS PENDIENTES
+                                </div>
+                                <p class="text-slate-300 text-sm mt-3 border-l-2 border-gold pl-3 italic">
+                                    ¿Cuánto debía la Municipalidad al 31 de octubre?
+                                </p>
+                            </div>
+
+                            <!-- Gráfico vectorial decorativo inferior -->
+                            <div class="relative flex items-end justify-between gap-2 pt-4 border-t border-white/10">
+                                <div class="flex items-end gap-1.5 h-10">
+                                    <div class="w-4 bg-slate-600 rounded-t h-6"></div>
+                                    <div class="w-4 bg-slate-500 rounded-t h-5"></div>
+                                    <div class="w-4 bg-alertred rounded-t h-9"></div>
+                                    <div class="w-4 bg-gold rounded-t h-10"></div>
+                                </div>
+                                <span class="text-[11px] text-slate-400 font-medium">
+                                    Portada • Contraloría Ciudadana
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. PANEL DE CIFRAS EN COMPARATIVA -->
+    <section id="comparativa" class="py-12 md:py-16 bg-slate-50 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <span class="text-xs font-extrabold uppercase tracking-widest text-alertred">Datos Oficiales</span>
+                <h2 class="font-serif font-bold text-2xl sm:text-3xl md:text-4xl text-navy-900 mt-1 mb-3">
+                    Cifras en Comparativa (2025 vs. 2026)
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base">
+                    Comparación directa de los montos registrados en las planillas de Ejecución de Ingresos durante el último cuatrimestre.
+                </p>
+            </div>
+
+            <!-- 3 Tarjetas KPI -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
+                <!-- KPI 1 -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Noviembre 2026</span>
+                        <span class="inline-flex items-center gap-1 bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-1 rounded-full">
+                            <i class="fa-solid fa-arrow-trend-up"></i> +70% vs 2025
+                        </span>
+                    </div>
+                    <div class="text-3xl sm:text-4xl font-extrabold text-navy-900 tracking-tight">
+                        Gs. 1.470 <span class="text-lg font-semibold text-slate-500">Mill.</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-2">
+                        Frente a Gs. 970 Millones registrados en Noviembre de 2025.
+                    </p>
+                </div>
+
+                <!-- KPI 2 -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Dic. al 15 (2026)</span>
+                        <span class="inline-flex items-center gap-1 bg-amber-100 text-amber-800 text-xs font-bold px-2.5 py-1 rounded-full">
+                            <i class="fa-solid fa-bolt"></i> +1.530% vs 2025
+                        </span>
+                    </div>
+                    <div class="text-3xl sm:text-4xl font-extrabold text-navy-900 tracking-tight">
+                        Gs. 620 <span class="text-lg font-semibold text-slate-500">Mill.</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-2">
+                        Frente a solo Gs. 38 Millones en el mismo periodo de 2025.
+                    </p>
+                </div>
+
+                <!-- KPI 3 -->
+                <div class="bg-navy-900 rounded-2xl p-6 border-t-4 border-alertred shadow-lg text-white">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-300">Pagos Pendientes</span>
+                        <span class="inline-flex items-center gap-1 bg-alertred text-white text-xs font-bold px-2.5 py-1 rounded-full">
+                            <i class="fa-solid fa-triangle-exclamation"></i> Al 31/10
+                        </span>
+                    </div>
+                    <div class="text-3xl sm:text-4xl font-extrabold text-gold tracking-tight">
+                        Gs. 1.734 <span class="text-lg font-semibold text-slate-300">Mill.</span>
+                    </div>
+                    <p class="text-xs text-slate-300 mt-2">
+                        Monto pendiente de pago reportado por la Municipalidad.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Gráfico Chart.js + Tabla Comparativa -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                <!-- Gráfico de Barras -->
+                <div class="lg:col-span-7 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm flex flex-col">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <h3 class="font-bold text-navy-900 text-base sm:text-lg">
+                            Ingresos Municipales (en Millones de Gs.)
+                        </h3>
+                        <span class="text-xs text-slate-500">Comparativa interanual</span>
+                    </div>
+                    <div class="relative flex-grow min-h-[280px] sm:min-h-[320px] w-full">
+                        <canvas id="recaudacionChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Tabla Responsive -->
+                <div class="lg:col-span-5 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-bold text-navy-900 text-base sm:text-lg mb-4">
+                            Desglose Comparativo Oficial
+                        </h3>
+                        <div class="overflow-x-auto rounded-xl border border-slate-200">
+                            <table class="w-full text-left border-collapse text-sm">
+                                <thead>
+                                    <tr class="bg-navy-900 text-white text-xs uppercase tracking-wider">
+                                        <th class="py-3 px-3">Periodo</th>
+                                        <th class="py-3 px-3 text-right">2025</th>
+                                        <th class="py-3 px-3 text-right">2026</th>
+                                        <th class="py-3 px-3 text-right">Var.</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200 font-medium">
+                                    <tr class="hover:bg-slate-50">
+                                        <td class="py-3.5 px-3 text-navy-900 font-semibold">Octubre</td>
+                                        <td class="py-3.5 px-3 text-right text-slate-600">1.280 M</td>
+                                        <td class="py-3.5 px-3 text-right text-navy-900 font-bold">741 M</td>
+                                        <td class="py-3.5 px-3 text-right text-alertred font-bold">-42%</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-50 bg-emerald-50/40">
+                                        <td class="py-3.5 px-3 text-navy-900 font-semibold">Noviembre</td>
+                                        <td class="py-3.5 px-3 text-right text-slate-600">970 M</td>
+                                        <td class="py-3.5 px-3 text-right text-navy-900 font-bold">1.470 M</td>
+                                        <td class="py-3.5 px-3 text-right text-emerald-700 font-bold">+70%*</td>
+    <!-- 4. DESARROLLO DEL INFORME (ARTÍCULO EDITORIAL CONTUNDENTE) -->
+    <section id="informe" class="py-12 md:py-16 bg-white">
+        <article class="max-w-3xl mx-auto px-4 sm:px-6 editorial-prose">
+            <div class="mb-8 pb-6 border-b border-slate-200">
+                <span class="text-xs font-extrabold uppercase tracking-widest text-alertred">Investigación Ciudadana</span>
+                <h2 class="font-serif font-bold text-2xl sm:text-3xl md:text-4xl text-navy-900 mt-2 leading-tight">
+                    Las planillas oficiales no mienten: ¿Cuál es el verdadero problema de fondo?
+                </h2>
+            </div>
+
+            <!-- Puntos 1 y 2 -->
+            <div class="mb-10">
+                <h3 class="font-serif font-bold text-xl sm:text-2xl text-navy-900 mb-3 flex items-center gap-2">
+                    <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-navy-900 text-gold text-sm font-sans font-bold">1</span>
+                    Las planillas oficiales (2025 vs. 2026)
+                </h3>
+                <p>
+                    No se trata de rumores de pasillo ni de chismes de campaña: estamos hablando de documentos oficiales de <strong>Ejecución de Ingresos</strong>. En el <strong>2025</strong> (bajo la gestión de Edgar Torres), la Municipalidad registró <strong>Gs. 1.280 millones</strong> en octubre, <strong>Gs. 970 millones</strong> en noviembre y apenas <strong>Gs. 38 millones</strong> en los primeros 15 días de diciembre.
+                </p>
+                <p>
+                    Un año después, en el <strong>2026</strong> (con Diana Riveros en octubre y Valter Menchs desde noviembre), octubre bajó a <strong>Gs. 741 millones</strong>, pero en noviembre la recaudación se disparó a <strong>Gs. 1.470 millones (+70%)</strong> y hasta el 15 de diciembre ingresaron <strong>Gs. 620 millones (+1.530% más que en 2025)</strong>. Una diferencia así no ocurre por arte de magia.
+                </p>
+            </div>
+
+            <!-- Punto 3 -->
+            <div class="mb-10">
+                <h3 class="font-serif font-bold text-xl sm:text-2xl text-navy-900 mb-4 flex items-center gap-2">
+                    <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-navy-900 text-gold text-sm font-sans font-bold">2</span>
+                    ¿Cuál es el problema de fondo?
+                </h3>
+                <p>
+                    Cuando los ciudadanos preguntamos por qué de golpe aparece tanto dinero que antes no figuraba, suelen aparecer excusas fáciles. Pero si miramos los hechos con frialdad, ninguna de las justificaciones comunes aguanta el análisis:
+                </p>
+
+                <ul class="space-y-4 my-6">
+                    <li class="flex gap-3 p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <i class="fa-solid fa-circle-xmark text-slate-400 text-lg mt-0.5 shrink-0"></i>
+                        <div>
+                            <strong class="text-navy-900 block mb-1">Campañas de descuento o exoneración de multas</strong>
+                            <span class="text-sm text-slate-600">Falso para explicar este salto: la campaña de descuentos recién empezó el <strong>15 de diciembre</strong>, después de los montos que ya estaban en caja.</span>
+                        </div>
+                    </li>
+                    <li class="flex gap-3 p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <i class="fa-solid fa-circle-xmark text-slate-400 text-lg mt-0.5 shrink-0"></i>
+                        <div>
+                            <strong class="text-navy-900 block mb-1">Reajuste del jornal mínimo y valores fiscales</strong>
+                            <span class="text-sm text-slate-600">Un reajuste legal no multiplica por quince la recaudación de una quincena a otra ni genera saltos del 70% de un mes al siguiente.</span>
+                        </div>
+                    </li>
+                    <li class="flex gap-3 p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <i class="fa-solid fa-circle-xmark text-slate-400 text-lg mt-0.5 shrink-0"></i>
+                        <div>
+                            <strong class="text-navy-900 block mb-1">Supuesto boom inmobiliario o de construcciones</strong>
+                            <span class="text-sm text-slate-600">La realidad en la calle es otra: la situación económica, la crisis financiera ligada a ueno bank y las tormentas eléctricas más bien frenan este tipo de inversiones.</span>
+                        </div>
+                    </li>
+                    <li class="flex gap-3 p-4 rounded-xl bg-red-50 border border-red-200">
+                        <i class="fa-solid fa-circle-exclamation text-alertred text-lg mt-0.5 shrink-0"></i>
+                        <div>
+                            <strong class="text-alertred block mb-1">Falta de control previo y eventual existencia de cajas paralelas</strong>
+                            <span class="text-sm text-slate-700">El foco apunta directamente a una posible falta de control en administraciones anteriores y al corte de mecanismos irregulares. Si hoy entra plata que ayer no aparecía en las planillas, <strong>la ciudadanía tiene derecho a saber adónde fue ese dinero antes</strong>.</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Punto 4: Callout con borde izquierdo rojo -->
+            <div class="my-10 p-6 sm:p-7 rounded-r-2xl bg-red-50/70 border-l-4 border-alertred shadow-sm">
+                <div class="flex items-center gap-2 text-alertred font-extrabold text-xs uppercase tracking-widest mb-2">
+                    <i class="fa-solid fa-magnifying-glass-dollar"></i> Explicación Directa
+                </div>
+                <h3 class="font-serif font-bold text-xl text-navy-900 mb-3">
+                    ¿Qué es una caja paralela y cómo te afecta a vos?
+                </h3>
+                <p class="text-slate-700 text-base leading-relaxed">
+                    En palabras simples: una <strong>caja paralela</strong> es dinero cobrado fuera del sistema oficial que nunca entra a la caja municipal. Es plata que sale de tu bolsillo —cuando pagás impuestos, patentes o tasas— pero que se desvía hacia intereses particulares en lugar de quedar registrada para la ciudad.
+                </p>
+                <p class="!mb-0 text-slate-800 text-base leading-relaxed font-medium">
+                    ¿Cuál es el resultado en tu vida diaria? <strong>Tu barrio queda sin empedrado, las calles siguen llenas de baches, las plazas se abandonan, falta apoyo a salud y servicios básicos, y la Municipalidad termina endeudada</strong> (como los G. 1.734 millones pendientes al 31 de octubre) mientras otros se benefician en silencio.
+                </p>
+            </div>
+
+            <!-- Punto 5 -->
+            <div class="mb-6">
+                <h3 class="font-serif font-bold text-xl sm:text-2xl text-navy-900 mb-3 flex items-center gap-2">
+                    <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-navy-900 text-gold text-sm font-sans font-bold">3</span>
+                    Lo que la Ley obliga al nuevo Intendente
+                </h3>
+                <p>
+                    Ante indicios tan claros, <strong>no alcanza con discursos ni excusas</strong>. El <strong>artículo 51 de la Ley N° 3966/10 Orgánica Municipal</strong> obliga al Intendente, como administrador de los bienes de la ciudad, a actuar con firmeza:
+                </p>
+                <ul class="list-disc pl-6 space-y-2 text-slate-700 my-4 text-base">
+                    <li><strong>Asegurar los documentos y registros en silencio</strong> para evitar que se borren o alteren pruebas.</li>
+                    <li><strong>Solicitar una auditoría formal a la Contraloría General de la República</strong> sobre toda la ejecución presupuestaria.</li>
+                    <li><strong>Presentar la denuncia ante el Ministerio Público</strong> si existen sospechas fundadas de desvío o cajas paralelas, sin esperar que un tercero haga el trabajo por él.</li>
+                </ul>
+                <p>
+                    Administrar Santa Rita no es tapar lo que pasó antes para mantener acuerdos políticos: es defender cada guaraní que aportan los contribuyentes.
+                </p>
+            </div>
+        </article>
+    </section>
+
+    <!-- 5. RESPALDO DOCUMENTAL (GALERÍA CON LIGHTBOX) -->
+    <section id="documentos" class="py-12 md:py-16 bg-slate-100 border-t border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-xs font-extrabold uppercase tracking-widest text-alertred">Transparencia y Pruebas</span>
+                <h2 class="font-serif font-bold text-2xl sm:text-3xl text-navy-900 mt-1 mb-2">
+                    Respaldo Documental
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base">
+                    Hacé clic en cualquiera de las planillas para abrir la vista ampliada y verificar los montos comparados.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Documento 1: 2026 -->
+                <button type="button" onclick="abrirModalDoc('doc2026')" class="text-left group paper-sheet rounded-2xl border border-slate-200 overflow-hidden hover:shadow-xl hover:border-navy-700 transition focus:outline-none">
+                    <div class="bg-navy-900 text-white px-5 py-3 flex items-center justify-between">
+                        <span class="text-xs font-bold uppercase tracking-wider text-gold">Documento Oficial • 2026</span>
+                        <span class="text-xs text-slate-300 group-hover:text-white flex items-center gap-1">
+                            <i class="fa-solid fa-magnifying-glass-plus"></i> Ampliar
+                        </span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-navy-900 text-lg mb-1">Ejecución de Ingresos — 3° Cuatrimestre 2026</h3>
+                        <p class="text-xs text-slate-500 mb-4">Devengado / Recaudado mensual (Octubre, Noviembre y Diciembre).</p>
+                        
+                        <div class="mb-4 rounded-lg overflow-hidden border border-slate-200 bg-white">
+                            <img src="img/planilla-2026.jpg" alt="Planilla oficial de Ejecución de Ingresos 2026" class="w-full h-44 object-cover object-top" onerror="this.style.display='none';">
+                        </div>
+
+                        <div class="overflow-x-auto rounded-lg border border-slate-200 bg-white">
+                            <table class="w-full text-xs text-left">
+                                <thead class="bg-slate-100 text-slate-700 font-bold border-b border-slate-200">
+                                    <tr>
+                                        <th class="py-2 px-2.5">Rubro</th>
+                                        <th class="py-2 px-2.5 text-right">Oct.</th>
+                                        <th class="py-2 px-2.5 text-right">Nov.</th>
+                                        <th class="py-2 px-2.5 text-right">Dic. (15)</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100 font-mono text-[11px]">
+                                    <tr class="font-bold bg-amber-50/60">
+                                        <td class="py-2 px-2.5 font-sans">Total General</td>
+                                        <td class="py-2 px-2.5 text-right">741.866.507</td>
+                                        <td class="py-2 px-2.5 text-right">1.469.366.674</td>
+                                        <td class="py-2 px-2.5 text-right">613.890.678</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2 px-2.5 font-sans text-slate-600">Ingresos Corrientes</td>
+                                        <td class="py-2 px-2.5 text-right">502.259.105</td>
+                                        <td class="py-2 px-2.5 text-right">1.054.187.530</td>
+                                        <td class="py-2 px-2.5 text-right">474.706.937</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2 px-2.5 font-sans text-slate-600">Impuestos / Tasas</td>
+                                        <td class="py-2 px-2.5 text-right">336.318.840</td>
+                                        <td class="py-2 px-2.5 text-right">734.485.559</td>
+                                        <td class="py-2 px-2.5 text-right">275.847.398</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </button>
+
+                <!-- Documento 2: 2025 -->
+                <button type="button" onclick="abrirModalDoc('doc2025')" class="text-left group paper-sheet rounded-2xl border border-slate-200 overflow-hidden hover:shadow-xl hover:border-navy-700 transition focus:outline-none">
+                    <div class="bg-slate-800 text-white px-5 py-3 flex items-center justify-between">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-300">Documento Oficial • 2025</span>
+                        <span class="text-xs text-slate-300 group-hover:text-white flex items-center gap-1">
+                            <i class="fa-solid fa-magnifying-glass-plus"></i> Ampliar
+                        </span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-navy-900 text-lg mb-1">Ejecución Presupuestaria — 3° Cuatrimestre 2025</h3>
+                        <p class="text-xs text-slate-500 mb-4">Referencia histórica mensual (Octubre, Noviembre y Diciembre).</p>
+                        
+                        <div class="mb-4 rounded-lg overflow-hidden border border-slate-200 bg-white">
+                            <img src="img/planilla-2025.jpg" alt="Planilla oficial de Ejecución Presupuestaria 2025" class="w-full h-44 object-cover object-top" onerror="this.style.display='none';">
+                        </div>
+
+                        <div class="overflow-x-auto rounded-lg border border-slate-200 bg-white">
+                            <table class="w-full text-xs text-left">
+                                <thead class="bg-slate-100 text-slate-700 font-bold border-b border-slate-200">
+                                    <tr>
+                                        <th class="py-2 px-2.5">Rubro</th>
+                                        <th class="py-2 px-2.5 text-right">Oct.</th>
+                                        <th class="py-2 px-2.5 text-right">Nov.</th>
+                                        <th class="py-2 px-2.5 text-right">Dic. (15)</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100 font-mono text-[11px]">
+                                    <tr class="font-bold bg-slate-50">
+                                        <td class="py-2 px-2.5 font-sans">Total General</td>
+                                        <td class="py-2 px-2.5 text-right">1.281.464.410</td>
+                                        <td class="py-2 px-2.5 text-right">970.321.129</td>
+                                        <td class="py-2 px-2.5 text-right">38.750.961</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2 px-2.5 font-sans text-slate-600">Ingresos Corrientes</td>
+                                        <td class="py-2 px-2.5 text-right">1.134.381.453</td>
+                                        <td class="py-2 px-2.5 text-right">716.765.270</td>
+                                        <td class="py-2 px-2.5 text-right">38.750.961</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2 px-2.5 font-sans text-slate-600">Impuestos / Tasas</td>
+                                        <td class="py-2 px-2.5 text-right">753.114.933</td>
+                                        <td class="py-2 px-2.5 text-right">446.434.325</td>
+                                        <td class="py-2 px-2.5 text-right">22.003.843</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. MENSAJE AL PUEBLO DE SANTA RITA -->
+    <section id="al-pueblo" class="py-14 md:py-20 bg-navy-900 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#EAB308 1px, transparent 1px); background-size: 24px 24px;"></div>
+        <div class="relative max-w-4xl mx-auto px-4 sm:px-6">
+            <div class="rounded-3xl bg-navy-950/90 border border-white/10 border-t-4 border-t-alertred p-7 sm:p-10 md:p-12 text-white shadow-2xl">
+                <div class="inline-flex items-center gap-2 bg-gold/15 border border-gold/40 text-gold text-xs font-extrabold uppercase tracking-widest px-3.5 py-1.5 rounded-full mb-5">
+                    <i class="fa-solid fa-bullhorn"></i> Mensaje al Pueblo de Santa Rita
+                </div>
+
+                <h2 class="font-serif font-extrabold text-3xl sm:text-4xl text-white leading-tight mb-5">
+                    Ciudadano de Santa Rita: <span class="text-gold">esta plata es tuya.</span>
+                </h2>
+
+                <div class="space-y-4 text-slate-200 text-base sm:text-lg leading-relaxed">
+                    <p>
+                        Cada impuesto, patente y tasa que pagás con el fruto de tu trabajo financia nuestra ciudad. No es un favor de las autoridades ni plata de un partido: <strong>es dinero de todos los santarriteños</strong> y tiene que volver en calles en condiciones, obras, salud y servicios dignos.
+                    </p>
+                    <p>
+                        El silencio y la indiferencia solo favorecen a quienes administran mal o esconden números. Cuando un pueblo mira para otro lado, se normalizan las deudas, los desvíos y la falta de respuestas.
+                    </p>
+                    <p class="text-white font-semibold border-l-4 border-gold pl-4 py-1">
+                        Exigir transparencia, compartir información verificada y vigilar a nuestras autoridades no es política partidaria: es defender el futuro de Santa Rita y de nuestras familias. Nadie está por encima de la ley.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. BARRA DE DIFUSIÓN FINAL -->
+    <section class="bg-slate-100 border-t border-slate-200 py-10">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+            <h3 class="font-serif font-bold text-xl sm:text-2xl text-navy-900 mb-2">
+                ¿Te pareció útil este informe?
+            </h3>
+            <p class="text-sm sm:text-base text-slate-600 mb-6">
+                Compartilo para que más ciudadanos de Santa Rita estén informados.
+            </p>
+
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <button onclick="compartirWhatsApp()" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm px-5 py-3 rounded-xl shadow transition active:scale-95">
+                    <i class="fa-brands fa-whatsapp text-lg"></i> Compartir en WhatsApp
+                </button>
+                <button onclick="compartirFacebook()" class="inline-flex items-center gap-2 bg-blue-700 hover:bg-blue-600 text-white font-semibold text-sm px-5 py-3 rounded-xl shadow transition active:scale-95">
+                    <i class="fa-brands fa-facebook-f text-base"></i> Compartir en Facebook
+                </button>
+                <button onclick="copiarEnlace()" class="inline-flex items-center gap-2 bg-navy-900 hover:bg-navy-800 text-white font-semibold text-sm px-5 py-3 rounded-xl shadow transition active:scale-95">
+                    <i class="fa-solid fa-link text-base"></i> Copiar enlace
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER SERIO -->
+    <footer class="bg-navy-950 text-slate-400 py-10 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+            <div>
+                <div class="font-serif font-bold text-white text-lg">Contraloría Ciudadana Santa Rita</div>
+                <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                    Espacio ciudadano independiente de transparencia y control fiscal • Santa Rita, Alto Paraná, Paraguay.
+                </p>
+            </div>
+            <div class="text-xs text-slate-500">
+                © 2026 Contraloría Ciudadana Santa Rita. Difusión libre citando la fuente.
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL / LIGHTBOX PARA DOCUMENTOS -->
+    <div id="docModal" class="fixed inset-0 z-50 hidden bg-navy-950/90 backdrop-blur-sm flex items-center justify-center p-4" onclick="cerrarModalSiFondo(event)">
+        <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-hidden shadow-2xl flex flex-col">
+            <div class="bg-navy-900 text-white px-5 py-4 flex items-center justify-between">
+                <h4 id="modalTitle" class="font-bold text-sm sm:text-base">Documento Oficial</h4>
+                <button onclick="cerrarModalDoc()" aria-label="Cerrar" class="text-slate-300 hover:text-white p-1.5 rounded-lg hover:bg-white/10 transition">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+            <div id="modalBody" class="p-5 sm:p-6 overflow-y-auto bg-slate-50">
+                <!-- Se completa dinámicamente por JS -->
+            </div>
+            <div class="bg-white border-t border-slate-200 px-5 py-3 flex justify-end">
+                <button onclick="cerrarModalDoc()" class="bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold px-4 py-2 rounded-lg transition">
+                    Cerrar vista
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- NOTIFICACIÓN TOAST -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-4 opacity-0 pointer-events-none z-50 bg-navy-900 text-white text-sm font-semibold px-5 py-3 rounded-full shadow-2xl border border-white/10 flex items-center gap-2">
+        <i class="fa-solid fa-circle-check text-emerald-400"></i>
+        <span>¡Enlace copiado!</span>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script>
+        // Menú móvil
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Gráfico comparativo con Chart.js
+        window.addEventListener('load', () => {
+            const ctx = document.getElementById('recaudacionChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Octubre', 'Noviembre', 'Diciembre (al 15)'],
+                    datasets: [
+                        {
+                            label: '2025 (Edgar Torres)',
+                            data: [1280, 970, 38],
+                            backgroundColor: '#64748B',
+                            borderRadius: 6,
+                            maxBarThickness: 54
+                        },
+                        {
+                            label: '2026 (Diana Riveros / Valter Menchs)',
+                            data: [741, 1470, 620],
+                            backgroundColor: '#0F172A',
+                            borderColor: '#EAB308',
+                            borderWidth: { top: 4, right: 0, bottom: 0, left: 0 },
+                            borderRadius: 6,
+                            maxBarThickness: 54
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                font: { family: 'Inter', size: 12, weight: '600' },
+                                color: '#1E293B',
+                                padding: 16
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: '#0F172A',
+                            titleFont: { family: 'Inter', size: 13 },
+                            bodyFont: { family: 'Inter', size: 13 },
+                            callbacks: {
+                                label: function(context) {
+                                    return ` ${context.dataset.label}: Gs. ${context.parsed.y.toLocaleString('es-PY')} Millones`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: '#E2E8F0' },
+                            ticks: {
+                                font: { family: 'Inter', size: 11 },
+                                color: '#475569',
+                                callback: value => `Gs. ${value}M`
+                            }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: {
+                                font: { family: 'Inter', size: 12, weight: '600' },
+                                color: '#0F172A'
+                            }
+                        }
+                    }
+                }
+            });
+        });
+
+        // Contenido dinámico para el modal de documentos
+        const docsData = {
+            doc2026: {
+                title: 'Ejecución de Ingresos — 3° Cuatrimestre 2026',
+                html: `
+                    <p class="text-sm text-slate-600 mb-4">Vista ampliada de la planilla de Ejecución de Ingresos 2026 (Octubre Diana Riveros / Desde noviembre Valter Menchs).</p>
+                    <div class="mb-4 rounded-xl overflow-hidden border border-slate-200 bg-white">
+                        <img src="img/planilla-2026.jpg" alt="Planilla oficial de Ejecución de Ingresos 2026" class="w-full h-auto max-h-[60vh] object-contain mx-auto" onerror="this.style.display='none';">
+                    </div>
+                    <div class="overflow-x-auto bg-white rounded-xl border border-slate-200 shadow-sm">
+                        <table class="w-full text-sm text-left border-collapse">
+                            <thead class="bg-navy-900 text-white text-xs uppercase">
+                                <tr>
+                                    <th class="py-3 px-4">Concepto</th>
+                                    <th class="py-3 px-4 text-right">Octubre</th>
+                                    <th class="py-3 px-4 text-right">Noviembre</th>
+                                    <th class="py-3 px-4 text-right">Dic. (al 15)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 font-mono text-xs sm:text-sm">
+                                <tr class="font-bold bg-amber-50">
+                                    <td class="py-3 px-4 font-sans text-navy-900">Total Devengado / Recaudado</td>
+                                    <td class="py-3 px-4 text-right">741.866.507</td>
+                                    <td class="py-3 px-4 text-right">1.469.366.674</td>
+                                    <td class="py-3 px-4 text-right">613.890.678</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3 px-4 font-sans">Ingresos Corrientes</td>
+                                    <td class="py-3 px-4 text-right">502.259.105</td>
+                                    <td class="py-3 px-4 text-right">1.054.187.530</td>
+                                    <td class="py-3 px-4 text-right">474.706.937</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3 px-4 font-sans">Impuestos / Tasas</td>
+                                    <td class="py-3 px-4 text-right">336.318.840</td>
+                                    <td class="py-3 px-4 text-right">734.485.559</td>
+                                    <td class="py-3 px-4 text-right">275.847.398</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                `
+            },
+            doc2025: {
+                title: 'Ejecución Presupuestaria — 3° Cuatrimestre 2025',
+                html: `
+                    <p class="text-sm text-slate-600 mb-4">Vista ampliada de la planilla de Ejecución Presupuestaria 2025 (Gestión Edgar Torres).</p>
+                    <div class="mb-4 rounded-xl overflow-hidden border border-slate-200 bg-white">
+                        <img src="img/planilla-2025.jpg" alt="Planilla oficial de Ejecución Presupuestaria 2025" class="w-full h-auto max-h-[60vh] object-contain mx-auto" onerror="this.style.display='none';">
+                    </div>
+                    <div class="overflow-x-auto bg-white rounded-xl border border-slate-200 shadow-sm">
+                        <table class="w-full text-sm text-left border-collapse">
+                            <thead class="bg-slate-800 text-white text-xs uppercase">
+                                <tr>
+                                    <th class="py-3 px-4">Concepto</th>
+                                    <th class="py-3 px-4 text-right">Octubre</th>
+                                    <th class="py-3 px-4 text-right">Noviembre</th>
+                                    <th class="py-3 px-4 text-right">Dic. (al 15)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 font-mono text-xs sm:text-sm">
+                                <tr class="font-bold bg-slate-100">
+                                    <td class="py-3 px-4 font-sans text-navy-900">Total Ejecución Mensual</td>
+                                    <td class="py-3 px-4 text-right">1.281.464.410</td>
+                                    <td class="py-3 px-4 text-right">970.321.129</td>
+                                    <td class="py-3 px-4 text-right">38.750.961</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3 px-4 font-sans">Ingresos Corrientes</td>
+                                    <td class="py-3 px-4 text-right">1.134.381.453</td>
+                                    <td class="py-3 px-4 text-right">716.765.270</td>
+                                    <td class="py-3 px-4 text-right">38.750.961</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3 px-4 font-sans">Impuestos / Tasas</td>
+                                    <td class="py-3 px-4 text-right">753.114.933</td>
+                                    <td class="py-3 px-4 text-right">446.434.325</td>
+                                    <td class="py-3 px-4 text-right">22.003.843</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                `
+            }
+        };
+
+        const docModal = document.getElementById('docModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalBody = document.getElementById('modalBody');
+
+        function abrirModalDoc(key) {
+            const doc = docsData[key];
+            if (!doc) return;
+            modalTitle.textContent = doc.title;
+            modalBody.innerHTML = doc.html;
+            docModal.classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function cerrarModalDoc() {
+            docModal.classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        function cerrarModalSiFondo(event) {
+            if (event.target === docModal) cerrarModalDoc();
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !docModal.classList.contains('hidden')) {
+                cerrarModalDoc();
+            }
+        });
+
+        // URL oficial fija para compartir en redes y mensajería
+        const SHARE_URL = 'https://sites.google.com/view/contraloraciudadanasantarita/full-page-embed';
+
+        // Funciones para compartir y copiar enlace
+        function compartirWhatsApp() {
+            const texto = encodeURIComponent(
+                '📊 Recaudaciones Récord en Santa Rita: ¿Dónde estaba ese dinero antes?\n\nComparativa oficial 2025 vs. 2026 y análisis sobre los G. 1.734 millones en pagos pendientes al 31 de octubre. Leé el informe completo en Contraloría Ciudadana Santa Rita:\n' + SHARE_URL
+            );
+            window.open(`https://api.whatsapp.com/send?text=${texto}`, '_blank', 'noopener,noreferrer');
+        }
+
+        function compartirFacebook() {
+            const url = encodeURIComponent(SHARE_URL);
+            window.open(`https://www.facebook.com/sharer/sharer.php?u=${url}`, '_blank', 'noopener,noreferrer');
+        }
+
+        function copiarEnlace() {
+            const tempInput = document.createElement('input');
+            tempInput.value = SHARE_URL;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                mostrarToast();
+            } catch (err) {
+                console.error('No se pudo copiar el enlace', err);
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        function mostrarToast() {
+            const toast = document.getElementById('toast');
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2600);
+        }
+    </script>
+</body>
+</html>
